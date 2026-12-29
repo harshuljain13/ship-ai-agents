@@ -94,6 +94,17 @@ they were written before the project cut tagged releases.
   `provider/model` string through the `IMAGE_MODELS` registry. `fake/<anything>` draws
   deterministic PNGs for tests and offline runs. First of the image-generation stack (ADR 0008).
 
+### Added
+
+- **Voice runs on LiveKit.** `framework: livekit` now serves: `agentship voice serve`
+  registers a LiveKit worker (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`), and
+  every room it is dispatched to gets its own conversation with the agent in the session's LLM
+  slot. The provider names in `voice:` map to LiveKit's plugins, settings are passed under each
+  plugin's own argument name, and `endpoint_silence_ms`, `allow_interruptions`,
+  `interrupt_min_words`, `greeting` and `max_session_seconds` behave as on Pipecat.
+  `preflight` (and so `--dry-run` and `agentship verify`) checks LiveKit's plugins and
+  credentials for a LiveKit spec. Set `LIVEKIT_AGENT_NAME` for explicit dispatch.
+
 ### Changed
 - **The README's own picture advertised four things AgentShip cannot do.** `branding/hero/image.png`
   sat directly under "The problem" and showed Google ADK, OpenAI SDK and CrewAI as engines, plus
